@@ -3,7 +3,13 @@ static class ScoreParser
     // Условие: README.md, пункт 1.
     public static int ParseScore(string text)
     {
-        // TODO: напишите решение здесь
-        return -1;
+        // пустое поле — работа не сдана
+        if (string.IsNullOrWhiteSpace(text))
+            return 0;
+
+        if (!int.TryParse(text, out int score) || score < 0 || score > 100)
+            throw new FormatException($"неверный балл: {text}");
+
+        return score;
     }
 }
